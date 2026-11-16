@@ -1,0 +1,13 @@
+{"tag": "FB15K-YAGO15K_0.2_name+Attr1", "timestamp": "20261112_121116", "git_commit": "7d967fb", "argv": ["sparse_eiea_v2.py", "run", "--data_dir", "../data", "--dataset", "FB15K-DB15K", "FB15K-YAGO15K", "--ratio", "0.2", "0.5", "0.8", "--modalities", "name", "Attr1", "--modes", "support_check", "--k_values", "50", "100", "200", "500", "1000", "--supports", "row", "union", "--device", "cuda:0"], "python": "3.10.22", "numpy": "1.24.4"}
+
+mode                 k   supp   tau maxIt     H@1    H@10     MRR  recall   dens% emptyC iters   colErr   CPU+ MB    GPU MB   time s  uncov  status
+support_check       50    row     -     -       -       -       -       -    0.56     75     -        -     207.3      66.0      1.3      4  ok
+support_check       50  union     -     -       -       -       -       -    0.91      0     -        -     223.1      89.0      1.1      0  ok
+support_check      100    row     -     -       -       -       -       -    1.12     47     -        -     210.8      67.1      1.1      6  ok
+support_check      100  union     -     -       -       -       -       -    1.80      0     -        -     227.9     114.7      1.1      0  ok
+support_check      200    row     -     -       -       -       -       -    2.23     25     -        -     218.8      69.2      1.2      9  ok
+support_check      200  union     -     -       -       -       -       -    3.55      0     -        -     233.4     170.5      1.2      0  ok
+support_check      500    row     -     -       -       -       -       -    5.58      0     -        -     234.4      75.7      2.0     23  ok
+support_check      500  union     -     -       -       -       -       -    8.57      0     -        -     257.2     319.5      1.4      0  ok
+support_check     1000    row     -     -       -       -       -       -   11.16      0     -        -     265.7      86.4      3.2      0  ok
+support_check     1000  union     -     -       -       -       -       -   16.44      0     -        -     414.9     568.5      1.9      0  ok

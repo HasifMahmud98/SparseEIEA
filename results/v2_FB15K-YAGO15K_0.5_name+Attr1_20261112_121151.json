@@ -1,0 +1,560 @@
+{
+  "meta": {
+    "tag": "FB15K-YAGO15K_0.5_name+Attr1",
+    "timestamp": "20261112_121151",
+    "git_commit": "7d967fb",
+    "argv": [
+      "sparse_eiea_v2.py",
+      "run",
+      "--data_dir",
+      "../data",
+      "--dataset",
+      "FB15K-DB15K",
+      "FB15K-YAGO15K",
+      "--ratio",
+      "0.2",
+      "0.5",
+      "0.8",
+      "--modalities",
+      "name",
+      "Attr1",
+      "--modes",
+      "support_check",
+      "--k_values",
+      "50",
+      "100",
+      "200",
+      "500",
+      "1000",
+      "--supports",
+      "row",
+      "union",
+      "--device",
+      "cuda:0"
+    ],
+    "python": "3.10.22",
+    "numpy": "1.24.4"
+  },
+  "results": [
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": [
+        2.5
+      ],
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Attr1.npy",
+        "name.npy"
+      ],
+      "dataset": "FB15K-YAGO15K",
+      "ratio": "0.5",
+      "mode": "support_check",
+      "k": 50,
+      "support": "row",
+      "tau": null,
+      "max_iters": null,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-YAGO15K_0.5_name+Attr1_support_check_k50_row_20261112_121151.txt",
+      "n": 5600,
+      "source": "ecs",
+      "normalisation": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -8.033425331115723,
+          0.0023977949275626686
+        ]
+      ],
+      "nnz": 280000,
+      "density_pct": 0.8928571428571429,
+      "recall_row_topk": 0.9626785714285714,
+      "empty_rows": 0,
+      "empty_cols": 41,
+      "uncovered_cols": 2,
+      "empty_floor": 0.007375427235114229,
+      "matching_s": 0.015579200000502169,
+      "load_s": 0.2182833999977447,
+      "scores_s": 0.3332439000005252,
+      "status": "ok",
+      "total_s": 0.5672791999968467,
+      "cpu_baseline_mb": 432.5234375,
+      "cpu_peak_mb": 624.9453125,
+      "cpu_delta_mb": 192.421875,
+      "gpu_peak_mb": 67.24755859375
+    },
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": [
+        2.5
+      ],
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Attr1.npy",
+        "name.npy"
+      ],
+      "dataset": "FB15K-YAGO15K",
+      "ratio": "0.5",
+      "mode": "support_check",
+      "k": 50,
+      "support": "union",
+      "tau": null,
+      "max_iters": null,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-YAGO15K_0.5_name+Attr1_support_check_k50_union_20261112_121151.txt",
+      "n": 5600,
+      "source": "ecs",
+      "normalisation": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -8.033425331115723,
+          0.0023977949275626686
+        ]
+      ],
+      "nnz": 451995,
+      "density_pct": 1.4413105867346938,
+      "recall_row_topk": 0.9626785714285714,
+      "empty_rows": 0,
+      "empty_cols": 0,
+      "uncovered_cols": 0,
+      "empty_floor": 0.0,
+      "matching_s": 0.004087400004209485,
+      "load_s": 0.10934760000236565,
+      "scores_s": 0.3338138999970397,
+      "status": "ok",
+      "total_s": 0.4473705999989761,
+      "cpu_baseline_mb": 432.91015625,
+      "cpu_peak_mb": 625.34765625,
+      "cpu_delta_mb": 192.4375,
+      "gpu_peak_mb": 71.78271484375
+    },
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": [
+        2.5
+      ],
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Attr1.npy",
+        "name.npy"
+      ],
+      "dataset": "FB15K-YAGO15K",
+      "ratio": "0.5",
+      "mode": "support_check",
+      "k": 100,
+      "support": "row",
+      "tau": null,
+      "max_iters": null,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-YAGO15K_0.5_name+Attr1_support_check_k100_row_20261112_121151.txt",
+      "n": 5600,
+      "source": "ecs",
+      "normalisation": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -8.033425331115723,
+          0.0023977949275626686
+        ]
+      ],
+      "nnz": 560000,
+      "density_pct": 1.7857142857142858,
+      "recall_row_topk": 0.9685714285714285,
+      "empty_rows": 0,
+      "empty_cols": 27,
+      "uncovered_cols": 2,
+      "empty_floor": 0.0048447873676655305,
+      "matching_s": 0.04689700000017183,
+      "load_s": 0.10473519999504788,
+      "scores_s": 0.30448510000132956,
+      "status": "ok",
+      "total_s": 0.4563235999958124,
+      "cpu_baseline_mb": 432.8359375,
+      "cpu_peak_mb": 625.25,
+      "cpu_delta_mb": 192.4140625,
+      "gpu_peak_mb": 68.96142578125
+    },
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": [
+        2.5
+      ],
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Attr1.npy",
+        "name.npy"
+      ],
+      "dataset": "FB15K-YAGO15K",
+      "ratio": "0.5",
+      "mode": "support_check",
+      "k": 100,
+      "support": "union",
+      "tau": null,
+      "max_iters": null,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-YAGO15K_0.5_name+Attr1_support_check_k100_union_20261112_121151.txt",
+      "n": 5600,
+      "source": "ecs",
+      "normalisation": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -8.033425331115723,
+          0.0023977949275626686
+        ]
+      ],
+      "nnz": 893610,
+      "density_pct": 2.8495216836734696,
+      "recall_row_topk": 0.9685714285714285,
+      "empty_rows": 0,
+      "empty_cols": 0,
+      "uncovered_cols": 0,
+      "empty_floor": 0.0,
+      "matching_s": 0.008751300003495999,
+      "load_s": 0.11673390000214567,
+      "scores_s": 0.30088680000335444,
+      "status": "ok",
+      "total_s": 0.42666940000344766,
+      "cpu_baseline_mb": 433.1796875,
+      "cpu_peak_mb": 625.61328125,
+      "cpu_delta_mb": 192.43359375,
+      "gpu_peak_mb": 84.265625
+    },
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": [
+        2.5
+      ],
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Attr1.npy",
+        "name.npy"
+      ],
+      "dataset": "FB15K-YAGO15K",
+      "ratio": "0.5",
+      "mode": "support_check",
+      "k": 200,
+      "support": "row",
+      "tau": null,
+      "max_iters": null,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-YAGO15K_0.5_name+Attr1_support_check_k200_row_20261112_121151.txt",
+      "n": 5600,
+      "source": "ecs",
+      "normalisation": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -8.033425331115723,
+          0.0023977949275626686
+        ]
+      ],
+      "nnz": 1120000,
+      "density_pct": 3.5714285714285716,
+      "recall_row_topk": 0.9739285714285715,
+      "empty_rows": 0,
+      "empty_cols": 0,
+      "uncovered_cols": 20,
+      "empty_floor": 0.0,
+      "matching_s": 0.09384169999975711,
+      "load_s": 0.10152889999881154,
+      "scores_s": 0.28924660000484437,
+      "status": "ok",
+      "total_s": 0.48503469999559456,
+      "cpu_baseline_mb": 433.2734375,
+      "cpu_peak_mb": 625.70703125,
+      "cpu_delta_mb": 192.43359375,
+      "gpu_peak_mb": 72.38916015625
+    },
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": [
+        2.5
+      ],
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Attr1.npy",
+        "name.npy"
+      ],
+      "dataset": "FB15K-YAGO15K",
+      "ratio": "0.5",
+      "mode": "support_check",
+      "k": 200,
+      "support": "union",
+      "tau": null,
+      "max_iters": null,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-YAGO15K_0.5_name+Attr1_support_check_k200_union_20261112_121151.txt",
+      "n": 5600,
+      "source": "ecs",
+      "normalisation": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -8.033425331115723,
+          0.0023977949275626686
+        ]
+      ],
+      "nnz": 1750373,
+      "density_pct": 5.581546556122449,
+      "recall_row_topk": 0.9739285714285715,
+      "empty_rows": 0,
+      "empty_cols": 0,
+      "uncovered_cols": 0,
+      "empty_floor": 0.0,
+      "matching_s": 0.010227500002656598,
+      "load_s": 0.10588950000237674,
+      "scores_s": 0.38112440000259085,
+      "status": "ok",
+      "total_s": 0.49772959999972954,
+      "cpu_baseline_mb": 432.93359375,
+      "cpu_peak_mb": 630.9765625,
+      "cpu_delta_mb": 198.04296875,
+      "gpu_peak_mb": 118.05126953125
+    },
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": [
+        2.5
+      ],
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Attr1.npy",
+        "name.npy"
+      ],
+      "dataset": "FB15K-YAGO15K",
+      "ratio": "0.5",
+      "mode": "support_check",
+      "k": 500,
+      "support": "row",
+      "tau": null,
+      "max_iters": null,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-YAGO15K_0.5_name+Attr1_support_check_k500_row_20261112_121151.txt",
+      "n": 5600,
+      "source": "ecs",
+      "normalisation": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -8.033425331115723,
+          0.0023977949275626686
+        ]
+      ],
+      "nnz": 2800000,
+      "density_pct": 8.928571428571429,
+      "recall_row_topk": 0.9796428571428571,
+      "empty_rows": 0,
+      "empty_cols": 0,
+      "uncovered_cols": 8,
+      "empty_floor": 0.0,
+      "matching_s": 0.4693581000028644,
+      "load_s": 0.10291579999466194,
+      "scores_s": 0.362500800001726,
+      "status": "ok",
+      "total_s": 0.9357719000036013,
+      "cpu_baseline_mb": 432.5703125,
+      "cpu_peak_mb": 643.00390625,
+      "cpu_delta_mb": 210.43359375,
+      "gpu_peak_mb": 82.671875
+    },
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": [
+        2.5
+      ],
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Attr1.npy",
+        "name.npy"
+      ],
+      "dataset": "FB15K-YAGO15K",
+      "ratio": "0.5",
+      "mode": "support_check",
+      "k": 500,
+      "support": "union",
+      "tau": null,
+      "max_iters": null,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-YAGO15K_0.5_name+Attr1_support_check_k500_union_20261112_121151.txt",
+      "n": 5600,
+      "source": "ecs",
+      "normalisation": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -8.033425331115723,
+          0.0023977949275626686
+        ]
+      ],
+      "nnz": 4183960,
+      "density_pct": 13.34170918367347,
+      "recall_row_topk": 0.9796428571428571,
+      "empty_rows": 0,
+      "empty_cols": 0,
+      "uncovered_cols": 0,
+      "empty_floor": 0.0,
+      "matching_s": 0.032662099998560734,
+      "load_s": 0.10531469999841647,
+      "scores_s": 0.46044830000028014,
+      "status": "ok",
+      "total_s": 0.5999186000044574,
+      "cpu_baseline_mb": 432.546875,
+      "cpu_peak_mb": 650.83203125,
+      "cpu_delta_mb": 218.28515625,
+      "gpu_peak_mb": 204.154296875
+    },
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": [
+        2.5
+      ],
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Attr1.npy",
+        "name.npy"
+      ],
+      "dataset": "FB15K-YAGO15K",
+      "ratio": "0.5",
+      "mode": "support_check",
+      "k": 1000,
+      "support": "row",
+      "tau": null,
+      "max_iters": null,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-YAGO15K_0.5_name+Attr1_support_check_k1000_row_20261112_121151.txt",
+      "n": 5600,
+      "source": "ecs",
+      "normalisation": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -8.033425331115723,
+          0.0023977949275626686
+        ]
+      ],
+      "nnz": 5600000,
+      "density_pct": 17.857142857142858,
+      "recall_row_topk": 0.98375,
+      "empty_rows": 0,
+      "empty_cols": 0,
+      "uncovered_cols": 0,
+      "empty_floor": 0.0,
+      "matching_s": 0.4922711999970488,
+      "load_s": 0.13207170000532642,
+      "scores_s": 0.4981555999984266,
+      "status": "ok",
+      "total_s": 1.124010100000305,
+      "cpu_baseline_mb": 432.3125,
+      "cpu_peak_mb": 677.5390625,
+      "cpu_delta_mb": 245.2265625,
+      "gpu_peak_mb": 100.3837890625
+    },
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": [
+        2.5
+      ],
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Attr1.npy",
+        "name.npy"
+      ],
+      "dataset": "FB15K-YAGO15K",
+      "ratio": "0.5",
+      "mode": "support_check",
+      "k": 1000,
+      "support": "union",
+      "tau": null,
+      "max_iters": null,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-YAGO15K_0.5_name+Attr1_support_check_k1000_union_20261112_121151.txt",
+      "n": 5600,
+      "source": "ecs",
+      "normalisation": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          -8.033425331115723,
+          0.0023977949275626686
+        ]
+      ],
+      "nnz": 7865338,
+      "density_pct": 25.08079719387755,
+      "recall_row_topk": 0.98375,
+      "empty_rows": 0,
+      "empty_cols": 0,
+      "uncovered_cols": 0,
+      "empty_floor": 0.0,
+      "matching_s": 0.02961890000005951,
+      "load_s": 0.11967999999615131,
+      "scores_s": 0.6932338000042364,
+      "status": "ok",
+      "total_s": 0.8465198999983841,
+      "cpu_baseline_mb": 433.03515625,
+      "cpu_peak_mb": 758.1953125,
+      "cpu_delta_mb": 325.16015625,
+      "gpu_peak_mb": 345.98681640625
+    }
+  ]
+}

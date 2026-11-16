@@ -1,0 +1,4 @@
+{"tag": "FB15K-DB15K_0.8_Vis", "timestamp": "20261105_171531", "git_commit": "7d967fb", "argv": ["sparse_eiea_v2.py", "run", "--data_dir", "../data", "--dataset", "FB15K-DB15K", "--ratio", "0.8", "--modalities", "Vis", "--modes", "dense_sinkhorn", "--tau", "0.02", "--max_iters", "100", "--device", "cuda:0"], "python": "3.10.22", "numpy": "1.24.4"}
+
+mode                 k   supp   tau maxIt     H@1    H@10     MRR  recall   dens% emptyC iters   colErr   CPU+ MB    GPU MB   time s  status
+dense_sinkhorn       -      -  0.02   100       -       -       -       -       -      -     -        -         -         -        -  crashed (rc=1)

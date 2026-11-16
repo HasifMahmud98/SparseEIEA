@@ -1,0 +1,6 @@
+{"tag": "synthetic_n20000_d128_noise2.25", "timestamp": "20261109_113142", "git_commit": "7d967fb", "argv": ["sparse_eiea_v2.py", "run", "--synthetic", "10000", "20000", "30000", "50000", "100000", "200000", "500000", "1000000", "--noise", "2.25", "--modes", "dense_sinkhorn", "sparse_sinkhorn", "--k_values", "50", "200", "--supports", "union", "--tau", "0.005", "--max_iters", "5000", "--max_dense_n", "50000", "--block_mb", "512", "--device", "cuda:0"], "python": "3.10.22", "numpy": "1.24.4"}
+
+mode                 k   supp   tau maxIt     H@1    H@10     MRR  recall   dens% emptyC iters   colErr   CPU+ MB    GPU MB   time s  status
+dense_sinkhorn       -      - 0.005  5000  0.8784  0.9742  0.9147  1.0000  100.00      -  1338  9.9e-04     162.4    6327.8    103.8  ok
+sparse_sinkhorn     50  union 0.005  5000  0.8785  0.9734  0.9142  0.9845    0.27      0  1336  1.0e-03      89.3    1052.1      2.6  ok
+sparse_sinkhorn    200  union 0.005  5000  0.8786  0.9741  0.9147  0.9958    1.04      0  1336  1.0e-03     223.1    1052.1      9.9  ok
