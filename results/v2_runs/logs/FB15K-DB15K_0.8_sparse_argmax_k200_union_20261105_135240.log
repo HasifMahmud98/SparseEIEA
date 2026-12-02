@@ -1,0 +1,14 @@
+
+--- stderr ---
+Traceback (most recent call last):
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 555, in <module>
+    main()
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 547, in main
+    worker(json.load(f))
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 415, in worker
+    res, ranks = run_config(cfg, be)
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 377, in run_config
+    src = ECSSource(cfg["data_dir"], cfg["dataset"], cfg["ratio"], cfg["block_mb"])
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 163, in __init__
+    raise ValueError(f"{fn} has shape {r.shape} but the test set has {n_test} pairs. "
+ValueError: Vis.npy has shape (5138, 5138) but the test set has 2569 pairs. Refusing to crop or pad: regenerate this matrix for this split.

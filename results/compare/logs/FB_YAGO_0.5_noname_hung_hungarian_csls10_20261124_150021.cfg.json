@@ -1,0 +1,1 @@
+{"device": "cuda:0", "tol": 0.001, "block_mb": 64, "dim": 128, "seed": 0, "modalities": null, "csls_k": 10, "matrix": "..\\..\\EIEA\\dump\\FB_YAGO_0.5_noname\\final.npy", "mode": "hungarian", "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\compare\\ranks\\FB_YAGO_0.5_noname_hung_hungarian_csls10_20261124_150021.txt"}

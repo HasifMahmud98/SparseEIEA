@@ -1,0 +1,78 @@
+1123_1554
+set seed
+L=0
+ST+A+V+N+csp2
+L:0, semi_pred=True, side_mode=True, self.Imp =ST
+batchsize is 512
+1. load dataset....
+train set: 8960
+dev set: 2239
+     ent_adj size: torch.Size([2, 730561])  device: cuda:0
+     rel_adj size: torch.Size([2, 356658])
+     node_size: 30355
+     rel_size: 2756
+     adj_list size: 2
+     r_index size: torch.Size([2, 1430198])
+     r_val size: torch.Size([1430198])
+     triple_size: 701603
+1. load dataset over....
+
+1.2. loading side modality...
+Attr1.npy
+(2239, 2239)
+skipping name.npy (EIEA_EXCLUDE)
+load ecs_result time: 0.01648402214050293
+2. start training....
+
+now is epoch 0
+each train_epoch time is 302.22953248023987
+now is epoch 1
+each train_epoch time is 289.252690076828
+now is epoch 2
+each train_epoch time is 296.085896730423
+now is epoch 3
+each train_epoch time is 320.62734818458557
+now is epoch 4
+each train_epoch time is 307.45607805252075
+2239
+1
+		total is  2239
+		hits@1 is 0.8727110317105851
+		hits@5 is 0.9321125502456454
+		hits@10 is 0.950870924519875
+		MR is 4.928986072540283
+		MRR is 0.9004082083702087
+sinkhorn_test time is 1.693150281906128
+max_hit0=0.8727110317105851
+test epoch time is 5.191234350204468
+now is epoch 5
+each train_epoch time is 108.91341614723206
+now is epoch 6
+each train_epoch time is 96.55422735214233
+now is epoch 7
+each train_epoch time is 103.3406023979187
+now is epoch 8
+each train_epoch time is 96.7743787765503
+now is epoch 9
+each train_epoch time is 97.69419527053833
+2239
+1
+		total is  2239
+		hits@1 is 0.8820902188476999
+		hits@5 is 0.9388119696292988
+		hits@10 is 0.9562304600267977
+		MR is 4.13979434967041
+		MRR is 0.9084866046905518
+sinkhorn_test time is 1.5736610889434814
+max_hit0=0.8820902188476999
+test epoch time is 9.168313980102539
+rest set shape is : 2239 2239
+self.remove_rest_set shape: set1:0 set2:0
+pred_pair generation time is 0.014162025953594008
+
+*********************************************
+torch.Size([8979, 3])
+increase pseudo pair: 19
+*********************************************
+
+number of new_pair is 19, real remove number is 19

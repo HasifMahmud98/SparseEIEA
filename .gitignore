@@ -1,36 +1,40 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-*.so
-*.egg
+*.py[cod]
 *.egg-info/
-dist/
 build/
+dist/
+.ipynb_checkpoints/
+
+# Large data and model files (see data/README.md)
 *.npy
 *.npz
 *.pkl
 *.pt
+*.pth
 *.h5
-*.db
-*.sqlite
-
-# Data (optional - if data is large, ignore it)
 data/ECS_results/
 data/MMEA-data/
+data/OpenEA_dataset_v1.1/
+data/OpenEA_emb/
+models/
 
-# Jupyter
-.ipynb_checkpoints/
-*.ipynb
+# Packed result archives (the files themselves are in results/)
+share*.zip
 
-# IDE
+# LaTeX build files
+*.aux
+*.log
+!results/**/*.log
+*.out
+*.synctex.gz
+
+# IDE and OS
 .vscode/
 .idea/
 *.swp
-*.swo
-
-# OS
 .DS_Store
 Thumbs.db
+
+# Step 5 lock file
+results/.step5.lock

@@ -1,0 +1,14 @@
+
+--- stderr ---
+Traceback (most recent call last):
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 578, in <module>
+    main()
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 570, in main
+    worker(json.load(f))
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 436, in worker
+    res, ranks = run_config(cfg, be)
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 398, in run_config
+    src = ECSSource(cfg["data_dir"], cfg["dataset"], cfg["ratio"], cfg["block_mb"], cfg.get("modalities"))
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 161, in __init__
+    raise FileNotFoundError(f"{ecs_dir} is missing {missing}; present: {present}")
+FileNotFoundError: ../data\ECS_results\seed0.5\FB15K-YAGO15K is missing ['Vis.npy']; present: ['Attr1.npy', 'name.npy']

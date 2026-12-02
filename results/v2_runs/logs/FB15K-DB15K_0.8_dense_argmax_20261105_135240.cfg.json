@@ -1,0 +1,1 @@
+{"data_dir": "../data", "synthetic": null, "dim": 128, "noise": 2.5, "seed": 0, "device": "cpu", "tol": 0.001, "block_mb": 64, "dataset": "FB15K-DB15K", "ratio": "0.8", "mode": "dense_argmax", "k": null, "support": null, "tau": null, "max_iters": null, "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-DB15K_0.8_dense_argmax_20261105_135240.txt"}

@@ -1,0 +1,197 @@
+--- run_0.2.orig.py	2026-11-23 11:40:13.594307854 +0800
++++ run_0.2.py	2026-11-24 10:43:27.869496039 +0800
+@@ -102,6 +102,18 @@
+         # self.Exwithout = 'V'
+         # self.Exwithout = 'N'
+         self.Exwithout = None
++        # --- SparseEIEA comparison patch -------------------------------------------------
++        # EIEA_EXCLUDE: comma list of explicit modalities to leave out, e.g. "V" or "V,N"
++        #   (A = Attr1.npy, V = Vis.npy, N = name.npy). Default: none, as in the original code.
++        # EIEA_DUMP_DIR: if set, the fused score matrix that EIEA passes to Sinkhorn is saved
++        #   there as final.npy (last evaluation) and best.npy (evaluation with the highest
++        #   Hits@1), with EIEA's own metrics for every evaluation in eval_log.json.
++        self.exclude = {m.strip().upper() for m in os.environ.get("EIEA_EXCLUDE", "").split(",") if m.strip()}
++        self.dump_dir = os.environ.get("EIEA_DUMP_DIR")
++        self.dump_best = -1.0
++        self.cur_epoch = -1
++        self.eval_log = []
++        # -----------------------------------------------------------------------------------
+ 
+         self.L = 0
+         # self.L = 1
+@@ -166,6 +178,8 @@
+ 
+         # 3-10-4  Golden-setting!!
+         self.train_epoch = 70
++        # SparseEIEA patch: EIEA_EPOCHS shortens a run for a quick test (default 70, as in the original)
++        self.train_epoch = int(os.environ.get('EIEA_EPOCHS', self.train_epoch))
+         # self.train_epoch = 70
+         self.batchsize = 512  # db
+         # self.batchsize = 400  # yago
+@@ -266,6 +280,13 @@
+ 
+         time1 = time.time()
+         for filename in os.listdir(datadir):
++            letter = {'Attr1.npy': 'A', 'Vis.npy': 'V', 'name.npy': 'N'}.get(filename)
++            if letter is None and filename.endswith('.npy'):
++                print('skipping {} (not one of name.npy, Attr1.npy, Vis.npy)'.format(filename))
++                continue
++            if letter is not None and letter in self.exclude:
++                print('skipping {} (EIEA_EXCLUDE)'.format(filename))
++                continue
+             if self.Exwithout == 'A':
+                 if filename.endswith('Attr1.npy'):
+                     continue
+@@ -336,6 +357,7 @@
+ 
+         print("2. start training....\n")
+         for epoch in range(train_epoch):
++            self.cur_epoch = epoch
+             time3 = time.time()
+             print("now is epoch " + str(epoch))
+             # self.model.train()
+@@ -390,8 +412,8 @@
+                     torch.cuda.empty_cache()
+ 
+                     out_feature = out_feature / (torch.linalg.norm(out_feature, dim=-1, keepdim=True) + 1e-5)
+-                    index_a = torch.LongTensor(gid1)
+-                    index_b = torch.LongTensor(gid2)
++                    index_a = torch.as_tensor(gid1).long()  # SparseEIEA patch: int32 on Windows; LongTensor() refuses it
++                    index_b = torch.as_tensor(gid2).long()
+ 
+                     Lvec = out_feature[index_a]
+                     Rvec = out_feature[index_b]
+@@ -420,8 +442,8 @@
+                 time7 = time.time()
+                 with torch.no_grad():
+ 
+-                    gid1 = torch.tensor(np.array(self.rest_set_1))
+-                    gid2 = torch.tensor(np.array(self.rest_set_2))
++                    gid1 = torch.tensor(np.array(self.rest_set_1)).long()  # SparseEIEA patch: 64-bit indices
++                    gid2 = torch.tensor(np.array(self.rest_set_2)).long()
+                     print('rest set shape is : {} {}'.format(len(gid1), len(gid2)))
+ 
+                     Lvec = out_feature[gid1]
+@@ -451,6 +473,9 @@
+                     new_pair_1 = self.pred_pair_confidence(scores)
+ 
+                     # 累加score生成pair
++                    # SparseEIEA patch: EIEA assumes three side modalities (A, V, N); with fewer, the missing
++                    # pseudo-label sets would be undefined. Empty sets leave the union unchanged.
++                    new_pair_2, new_pair_3, new_pair_4 = set(), set(), set()
+ 
+                     for i, (_, side_score) in enumerate(self.side_modalities.items()):
+                         scores += torch.Tensor(side_score[rows_to_keep, cols_to_keep]) * self.side_weight
+@@ -497,7 +522,7 @@
+                     if self.cluster_conf and self.cluster_correct:
+                         new_pair = self.cluster_confidence_filter(new_pair)
+ 
+-                    new_pair_ = torch.tensor(list(new_pair)).to(self.device)
++                    new_pair_ = torch.tensor(list(new_pair), dtype=self.train_pair_confidence.dtype).reshape(-1, 3).to(self.device)  # SparseEIEA patch: also works when empty
+ 
+                     # self.train_pair = torch.cat((self.train_pair, new_pair_), dim=0)
+                     self.train_pair_confidence = torch.cat((self.train_pair_confidence, new_pair_), dim=0)
+@@ -697,6 +722,33 @@
+         print("-------------------------------------------")
+         return hits[0] / sourceVec.shape[0], pair, sim_list, pred_pair
+ 
++    def _dump_scores(self, sim_mat, result):
++        """SparseEIEA comparison patch: save the fused score matrix (rows and columns in the
++        order EIEA ranks them, gold on the diagonal) and EIEA's own metrics."""
++        if not self.dump_dir:
++            return
++        import json
++        os.makedirs(self.dump_dir, exist_ok=True)
++        to_f = lambda v: float(v.item()) if hasattr(v, 'item') else (float(v) if isinstance(v, (int, float)) else str(v))
++        entry = {'epoch': self.cur_epoch, **{k: to_f(v) for k, v in result.items()}}
++        self.eval_log.append(entry)
++        arr = None
++        hits1 = float(entry.get('hits@1', -1.0))
++        if hits1 > self.dump_best:
++            self.dump_best = hits1
++            arr = np.ascontiguousarray(sim_mat.detach().cpu().numpy(), dtype=np.float32)  # row-major for streaming
++            np.save(os.path.join(self.dump_dir, 'best.npy'), arr)
++            entry['saved'] = 'best'
++        if self.cur_epoch >= self.train_epoch - 5:   # the last evaluation (epochs 4, 9, ..., 69)
++            if arr is None:
++                arr = np.ascontiguousarray(sim_mat.detach().cpu().numpy(), dtype=np.float32)  # row-major for streaming
++            np.save(os.path.join(self.dump_dir, 'final.npy'), arr)
++            entry['saved'] = entry.get('saved', '') + '+final'
++        with open(os.path.join(self.dump_dir, 'eval_log.json'), 'w') as f:
++            json.dump({'dataset': self.args.dataset, 'ratio': self.args.ratio,
++                       'exclude': sorted(self.exclude), 'semi_pred': self.semi_pred,
++                       'shape': list(sim_mat.shape), 'evaluations': self.eval_log}, f, indent=1)
++
+     def sinkhorn_test(self, sourceVec, targetVec, device, len_dev):
+         sim_mat = self.sim_results(sourceVec, targetVec)
+         # sim_mat = sim_mat * 2
+@@ -741,6 +793,7 @@
+                                                        torch.arange(len_dev)], dim=0),
+                                      sim_x2y=P,
+                                      no_csls=True)
++        self._dump_scores(sim_mat, result)
+         return result
+ 
+     def sinkhorn_test_2(self, st_sourceVec, st_targetVec, se_sourceVec, se_targetVec, device, len_dev):
+--- util.orig.py	2026-11-23 12:22:49.767920691 +0800
++++ util.py	2026-11-23 12:22:49.808646098 +0800
+@@ -232,7 +232,10 @@
+     return torch.tensor(x)
+ 
+ 
+-import pymetis
++try:
++    import pymetis  # only used by cluster_cor_func; the cluster options are switched off in run_0.2.py
++except ImportError:
++    pymetis = None
+ def cluster_cor_func(membership=None, seed=None, thred=0.9):
+     membership_tensor = torch.tensor(membership)
+     # 对置信度更高的pair计算簇置信度
+--- model.orig.py	2026-11-23 12:26:41.488136733 +0800
++++ model.py	2026-11-23 12:26:41.541844890 +0800
+@@ -2,10 +2,19 @@
+ import torch.nn as nn
+ import torch.nn.functional as F
+ from gcn_layer import NR_GraphAttention
+-from tabulate import tabulate
++try:
++    from tabulate import tabulate
++except ImportError:
++    tabulate = None  # SparseEIEA comparison patch: imported by EIEA but never called
+ import logging
+-from torch_scatter import scatter_add
+-import torch_geometric.utils as utils
++try:
++    from torch_scatter import scatter_add
++except ImportError:
++    from gcn_layer import scatter_sum as scatter_add  # SparseEIEA comparison patch: only normalize_adj uses it, never called
++try:
++    import torch_geometric.utils as utils
++except ImportError:
++    utils = None  # SparseEIEA comparison patch: only LapEncoding and normalize_adj use it, never called
+ import pickle
+ from util import *
+ 
+--- gcn_layer.orig.py	2026-11-23 12:26:41.490176225 +0800
++++ gcn_layer.py	2026-11-23 12:26:41.541649549 +0800
+@@ -2,7 +2,19 @@
+ import torch
+ import torch.nn as nn
+ import torch.nn.functional as F
+-from torch_scatter import scatter_sum
++try:
++    from torch_scatter import scatter_sum
++except ImportError:
++    # SparseEIEA comparison patch: the same sum in plain PyTorch, used when torch_scatter is not installed.
++    # EIEA calls scatter_sum with a 1-D index along dim 0; out[i] = sum of src rows whose index is i.
++    def scatter_sum(src, index, dim=-1, out=None, dim_size=None):
++        assert index.dim() == 1, "fallback scatter_sum supports a 1-D index only"
++        dim = dim % src.dim()
++        if out is None:
++            size = list(src.shape)
++            size[dim] = dim_size if dim_size is not None else (int(index.max()) + 1 if index.numel() > 0 else 0)
++            out = src.new_zeros(size)
++        return out.index_add_(dim, index.long(), src)
+ 
+ 
+ class NR_GraphAttention(nn.Module):

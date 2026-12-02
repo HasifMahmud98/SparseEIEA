@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "tag": "FB15K-DB15K_0.8_Vis",
+    "timestamp": "20261105_171531",
+    "git_commit": "7d967fb",
+    "argv": [
+      "sparse_eiea_v2.py",
+      "run",
+      "--data_dir",
+      "../data",
+      "--dataset",
+      "FB15K-DB15K",
+      "--ratio",
+      "0.8",
+      "--modalities",
+      "Vis",
+      "--modes",
+      "dense_sinkhorn",
+      "--tau",
+      "0.02",
+      "--max_iters",
+      "100",
+      "--device",
+      "cuda:0"
+    ],
+    "python": "3.10.22",
+    "numpy": "1.24.4"
+  },
+  "results": [
+    {
+      "data_dir": "../data",
+      "synthetic": null,
+      "dim": 128,
+      "noise": 2.5,
+      "seed": 0,
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "modalities": [
+        "Vis"
+      ],
+      "dataset": "FB15K-DB15K",
+      "ratio": "0.8",
+      "mode": "dense_sinkhorn",
+      "k": null,
+      "support": null,
+      "tau": 0.02,
+      "max_iters": 100,
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\ranks\\FB15K-DB15K_0.8_Vis_dense_sinkhorn_tau0.02_it100_20261105_171531.txt",
+      "status": "crashed (rc=1)"
+    }
+  ]
+}

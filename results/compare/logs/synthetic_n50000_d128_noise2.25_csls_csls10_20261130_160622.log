@@ -1,0 +1,3 @@
+RESULT_JSON {"device": "cuda:0", "tol": 0.001, "block_mb": 512.0, "dim": 128, "seed": 0, "modalities": null, "warmup_libs": true, "csls_k": 10, "synthetic": 50000, "noise": 2.25, "mode": "csls", "ranks_path": "/home/simplexity/hasif/SparseEIEA/results/compare/ranks/synthetic_n50000_d128_noise2.25_csls_csls10_20261130_160622.txt", "n": 50000, "source": "synthetic", "hits@1": 0.74356, "hits@10": 0.92138, "mrr": 0.8078745060769281, "recall_support": 1.0, "mrr_is_lower_bound": false, "load_s": 0.2344901328906417, "method_s": 1.0741384597495198, "status": "ok", "total_s": 1.352639912161976, "cpu_baseline_mb": 4316.98046875, "cpu_libs_mb": 1654.62890625, "cpu_peak_mb": 4392.140625, "cpu_delta_mb": 75.16015625, "gpu_peak_mb": 1721.1787109375}
+
+--- stderr ---

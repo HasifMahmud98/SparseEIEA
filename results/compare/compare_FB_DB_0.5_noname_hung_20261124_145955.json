@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "tag": "FB_DB_0.5_noname_hung",
+    "timestamp": "20261124_145955",
+    "git_commit": "bc7ac1c",
+    "argv": [
+      "compare_assign.py",
+      "run",
+      "--matrix",
+      "..\\..\\EIEA\\dump\\FB_DB_0.5_noname\\final.npy",
+      "--tag",
+      "FB_DB_0.5_noname_hung",
+      "--modes",
+      "hungarian",
+      "--device",
+      "cuda:0"
+    ],
+    "python": "3.10.22",
+    "numpy": "1.24.4"
+  },
+  "results": [
+    {
+      "device": "cuda:0",
+      "tol": 0.001,
+      "block_mb": 64,
+      "dim": 128,
+      "seed": 0,
+      "modalities": null,
+      "csls_k": 10,
+      "matrix": "..\\..\\EIEA\\dump\\FB_DB_0.5_noname\\final.npy",
+      "mode": "hungarian",
+      "ranks_path": "C:\\Users\\thale\\SparseEIEA\\results\\compare\\ranks\\FB_DB_0.5_noname_hung_hungarian_csls10_20261124_145955.txt",
+      "n": 6423,
+      "source": "matrix",
+      "path": "C:\\Users\\thale\\EIEA\\dump\\FB_DB_0.5_noname\\final.npy",
+      "hits@1": 0.8566090611863615,
+      "hits@10": null,
+      "mrr": null,
+      "recall_support": null,
+      "mrr_is_lower_bound": false,
+      "load_s": 0.00026709999656304717,
+      "method_s": 1.882934599998407,
+      "status": "ok",
+      "total_s": 1.8909286999842152,
+      "cpu_baseline_mb": 433.96484375,
+      "cpu_peak_mb": 823.90625,
+      "cpu_delta_mb": 389.94140625,
+      "gpu_peak_mb": 64.0
+    }
+  ]
+}

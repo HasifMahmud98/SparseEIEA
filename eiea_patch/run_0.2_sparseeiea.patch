@@ -1,0 +1,82 @@
+--- run_0.2.orig.py	2026-11-23 11:40:13.594307854 +0800
++++ run_0.2.py	2026-11-23 11:40:18.647975516 +0800
+@@ -102,6 +102,18 @@
+         # self.Exwithout = 'V'
+         # self.Exwithout = 'N'
+         self.Exwithout = None
++        # --- SparseEIEA comparison patch -------------------------------------------------
++        # EIEA_EXCLUDE: comma list of explicit modalities to leave out, e.g. "V" or "V,N"
++        #   (A = Attr1.npy, V = Vis.npy, N = name.npy). Default: none, as in the original code.
++        # EIEA_DUMP_DIR: if set, the fused score matrix that EIEA passes to Sinkhorn is saved
++        #   there as final.npy (last evaluation) and best.npy (evaluation with the highest
++        #   Hits@1), with EIEA's own metrics for every evaluation in eval_log.json.
++        self.exclude = {m.strip().upper() for m in os.environ.get("EIEA_EXCLUDE", "").split(",") if m.strip()}
++        self.dump_dir = os.environ.get("EIEA_DUMP_DIR")
++        self.dump_best = -1.0
++        self.cur_epoch = -1
++        self.eval_log = []
++        # -----------------------------------------------------------------------------------
+ 
+         self.L = 0
+         # self.L = 1
+@@ -266,6 +278,10 @@
+ 
+         time1 = time.time()
+         for filename in os.listdir(datadir):
++            letter = {'Attr1.npy': 'A', 'Vis.npy': 'V', 'name.npy': 'N'}.get(filename)
++            if letter is not None and letter in self.exclude:
++                print('skipping {} (EIEA_EXCLUDE)'.format(filename))
++                continue
+             if self.Exwithout == 'A':
+                 if filename.endswith('Attr1.npy'):
+                     continue
+@@ -336,6 +352,7 @@
+ 
+         print("2. start training....\n")
+         for epoch in range(train_epoch):
++            self.cur_epoch = epoch
+             time3 = time.time()
+             print("now is epoch " + str(epoch))
+             # self.model.train()
+@@ -697,6 +714,33 @@
+         print("-------------------------------------------")
+         return hits[0] / sourceVec.shape[0], pair, sim_list, pred_pair
+ 
++    def _dump_scores(self, sim_mat, result):
++        """SparseEIEA comparison patch: save the fused score matrix (rows and columns in the
++        order EIEA ranks them, gold on the diagonal) and EIEA's own metrics."""
++        if not self.dump_dir:
++            return
++        import json
++        os.makedirs(self.dump_dir, exist_ok=True)
++        to_f = lambda v: float(v.item()) if hasattr(v, 'item') else (float(v) if isinstance(v, (int, float)) else str(v))
++        entry = {'epoch': self.cur_epoch, **{k: to_f(v) for k, v in result.items()}}
++        self.eval_log.append(entry)
++        arr = None
++        hits1 = float(entry.get('hits@1', -1.0))
++        if hits1 > self.dump_best:
++            self.dump_best = hits1
++            arr = sim_mat.detach().cpu().numpy().astype(np.float32)
++            np.save(os.path.join(self.dump_dir, 'best.npy'), arr)
++            entry['saved'] = 'best'
++        if self.cur_epoch >= self.train_epoch - 5:   # the last evaluation (epochs 4, 9, ..., 69)
++            if arr is None:
++                arr = sim_mat.detach().cpu().numpy().astype(np.float32)
++            np.save(os.path.join(self.dump_dir, 'final.npy'), arr)
++            entry['saved'] = entry.get('saved', '') + '+final'
++        with open(os.path.join(self.dump_dir, 'eval_log.json'), 'w') as f:
++            json.dump({'dataset': self.args.dataset, 'ratio': self.args.ratio,
++                       'exclude': sorted(self.exclude), 'semi_pred': self.semi_pred,
++                       'shape': list(sim_mat.shape), 'evaluations': self.eval_log}, f, indent=1)
++
+     def sinkhorn_test(self, sourceVec, targetVec, device, len_dev):
+         sim_mat = self.sim_results(sourceVec, targetVec)
+         # sim_mat = sim_mat * 2
+@@ -741,6 +785,7 @@
+                                                        torch.arange(len_dev)], dim=0),
+                                      sim_x2y=P,
+                                      no_csls=True)
++        self._dump_scores(sim_mat, result)
+         return result
+ 
+     def sinkhorn_test_2(self, st_sourceVec, st_targetVec, se_sourceVec, se_targetVec, device, len_dev):

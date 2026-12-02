@@ -1,0 +1,747 @@
+{
+ "source": "Wang, Zhou and Qin, Explicit-Implicit Entity Alignment Method in Multi-modal Knowledge Graphs, KDD 2025, Table 1 (values in %; '-' = not reported there). Rows checked against the original papers on 26 Nov 2026 carry a 'verified' note; PMF uses its iterative results so that the published rows share the iterative setting (MEAformer and DESAlign rows in EIEA's table are iterative).",
+ "metrics": [
+  "hits@1",
+  "hits@10",
+  "mrr"
+ ],
+ "splits": [
+  "FB15K-DB15K_0.2",
+  "FB15K-DB15K_0.5",
+  "FB15K-DB15K_0.8",
+  "FB15K-YAGO15K_0.2",
+  "FB15K-YAGO15K_0.5",
+  "FB15K-YAGO15K_0.8"
+ ],
+ "rows": [
+  {
+   "method": "PoE",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 12.6,
+     "hits@10": 25.1,
+     "mrr": 17.0
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 46.4,
+     "hits@10": 65.8,
+     "mrr": 53.3
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 66.6,
+     "hits@10": 82.0,
+     "mrr": 72.1
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 11.3,
+     "hits@10": 22.9,
+     "mrr": 15.4
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 34.7,
+     "hits@10": 53.6,
+     "mrr": 41.4
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 57.3,
+     "hits@10": 74.6,
+     "mrr": 63.5
+    }
+   },
+   "verified": "PoE as reported in MCLEA (Lin et al., COLING 2022), Table 2; all six splits match."
+  },
+  {
+   "method": "MMEA",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 26.4,
+     "hits@10": 54.1,
+     "mrr": 35.7
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 41.7,
+     "hits@10": 70.3,
+     "mrr": 51.2
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 59.0,
+     "hits@10": 86.9,
+     "mrr": 68.5
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 23.4,
+     "hits@10": 48.0,
+     "mrr": 31.7
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 40.3,
+     "hits@10": 64.5,
+     "mrr": 48.6
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 59.8,
+     "hits@10": 83.9,
+     "mrr": 68.2
+    }
+   },
+   "verified": "MMEA as reported in MCLEA, Table 2; matches up to truncation (.265 -> 26.4)."
+  },
+  {
+   "method": "EVA",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 55.5,
+     "hits@10": 71.5,
+     "mrr": 60.9
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 10.2,
+     "hits@10": 27.7,
+     "mrr": 16.4
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    }
+   },
+   "verified": "EVA as run by the MSNEA authors (Chen et al., KDD 2022, Table 3: 55.590 / 71.587 / MRR 0.609 on FB15K-DB15K 20%; 10.257 / 27.790 / 0.164 on FB15K-YAGO15K 20%). EIEA's Table 1 printed MRR 35.7 for FB15K-DB15K (MMEA's value from the row above; impossible, as MRR >= Hits@1); corrected to 60.9. EIEA truncates to one decimal (55.590 -> 55.5)."
+  },
+  {
+   "method": "MCLEA",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 44.5,
+     "hits@10": 70.5,
+     "mrr": 53.4
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 57.3,
+     "hits@10": 80.0,
+     "mrr": 65.2
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 73.0,
+     "hits@10": 88.3,
+     "mrr": 78.4
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 38.8,
+     "hits@10": 64.1,
+     "mrr": 47.4
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 54.3,
+     "hits@10": 75.9,
+     "mrr": 61.6
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 65.3,
+     "hits@10": 83.5,
+     "mrr": 71.5
+    }
+   },
+   "verified": "MCLEA (Lin et al., COLING 2022), Table 2; all six splits match EIEA's Table 1."
+  },
+  {
+   "method": "MSNEA",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 65.2,
+     "hits@10": 81.2,
+     "mrr": 70.8
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 44.2,
+     "hits@10": 69.8,
+     "mrr": 52.9
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    }
+   },
+   "verified": "MSNEA (Chen et al., KDD 2022), Table 3, 20% seeds; matches EIEA's Table 1 up to truncation (65.268 -> 65.2)."
+  },
+  {
+   "method": "MEAformer",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 57.8,
+     "hits@10": 81.2,
+     "mrr": 66.1
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 69.0,
+     "hits@10": 87.1,
+     "mrr": 75.5
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 78.4,
+     "hits@10": 92.1,
+     "mrr": 83.4
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 44.4,
+     "hits@10": 69.2,
+     "mrr": 52.9
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 61.2,
+     "hits@10": 80.8,
+     "mrr": 68.2
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 72.4,
+     "hits@10": 88.0,
+     "mrr": 78.3
+    }
+   },
+   "verified": "MEAformer (Chen et al., ACM MM 2023), Table 4 (iterative), all six splits match EIEA's Table 1."
+  },
+  {
+   "method": "DESAlign",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 58.0,
+     "hits@10": 81.5,
+     "mrr": 66.5
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 71.8,
+     "hits@10": 88.9,
+     "mrr": 78.2
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 82.3,
+     "hits@10": 93.0,
+     "mrr": 86.0
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 44.8,
+     "hits@10": 71.3,
+     "mrr": 54.1
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 61.2,
+     "hits@10": 79.9,
+     "mrr": 68.0
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 73.4,
+     "hits@10": 88.7,
+     "mrr": 79.0
+    }
+   },
+   "verified": "DESAlign (Wang et al., arXiv:2401.17859, 2024; no published version found), Table IV, iterative section; all six splits match EIEA's Table 1."
+  },
+  {
+   "method": "XGEA",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 66.6,
+     "hits@10": 84.2,
+     "mrr": 72.9
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 61.6,
+     "hits@10": 79.4,
+     "mrr": 67.9
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    }
+   }
+  },
+  {
+   "method": "PCMEA",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 67.6,
+     "hits@10": 88.7,
+     "mrr": 72.8
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 73.7,
+     "hits@10": 91.5,
+     "mrr": 78.1
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 82.0,
+     "hits@10": 96.4,
+     "mrr": 85.8
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 58.9,
+     "hits@10": 83.4,
+     "mrr": 64.6
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 67.0,
+     "hits@10": 88.5,
+     "mrr": 72.1
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 75.5,
+     "hits@10": 94.2,
+     "mrr": 80.2
+    }
+   }
+  },
+  {
+   "method": "ASGEA",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 62.8,
+     "hits@10": 79.9,
+     "mrr": 68.9
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 79.4,
+     "hits@10": 89.9,
+     "mrr": 83.3
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 85.2,
+     "hits@10": 92.7,
+     "mrr": 88.1
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 71.7,
+     "hits@10": 84.8,
+     "mrr": 77.6
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 84.2,
+     "hits@10": 92.0,
+     "mrr": 87.9
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 90.2,
+     "hits@10": 96.5,
+     "mrr": 92.6
+    }
+   },
+   "verified": "ASGEA (Luo et al., arXiv:2402.11000v3, 2025; no published version found), Table 6, ASGEA-MM; all six splits match EIEA's Table 1."
+  },
+  {
+   "method": "IBMEA",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 63.1,
+     "hits@10": 81.3,
+     "mrr": 69.7
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 74.2,
+     "hits@10": 88.0,
+     "mrr": 79.3
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 82.1,
+     "hits@10": 92.2,
+     "mrr": 85.9
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 52.1,
+     "hits@10": 70.8,
+     "mrr": 58.4
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 65.5,
+     "hits@10": 82.1,
+     "mrr": 71.4
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 75.1,
+     "hits@10": 89.0,
+     "mrr": 80.0
+    }
+   }
+  },
+  {
+   "method": "PMF",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 62.4,
+     "hits@10": null,
+     "mrr": 70.2
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 54.3,
+     "hits@10": null,
+     "mrr": 62.0
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": null,
+     "hits@10": null,
+     "mrr": null
+    }
+   },
+   "verified": "PMF (Huang et al., ACL 2024), Table 1, iterative setting (only 20% splits; H@1 and MRR only). EIEA's Table 1 had the non-iterative values and put PMF's FBYG15K MRR (53.9) in the H@10 column; corrected here."
+  },
+  {
+   "method": "EIEA-Q",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 76.8,
+     "hits@10": 86.8,
+     "mrr": 80.3
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 87.5,
+     "hits@10": 95.4,
+     "mrr": 90.3
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 97.0,
+     "hits@10": 99.3,
+     "mrr": 98.0
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 82.8,
+     "hits@10": 91.6,
+     "mrr": 85.9
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 87.1,
+     "hits@10": 94.3,
+     "mrr": 89.6
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 91.4,
+     "hits@10": 97.3,
+     "mrr": 93.5
+    }
+   }
+  },
+  {
+   "method": "EIEA-Q w/ CSP",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 76.9,
+     "hits@10": 86.9,
+     "mrr": 80.4
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 87.6,
+     "hits@10": 95.3,
+     "mrr": 90.4
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 97.2,
+     "hits@10": 99.5,
+     "mrr": 98.1
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 83.0,
+     "hits@10": 91.5,
+     "mrr": 86.0
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 87.4,
+     "hits@10": 94.4,
+     "mrr": 89.8
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 91.5,
+     "hits@10": 97.3,
+     "mrr": 93.6
+    }
+   }
+  },
+  {
+   "method": "EIEA-L",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 76.1,
+     "hits@10": 86.7,
+     "mrr": 79.8
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 87.0,
+     "hits@10": 95.1,
+     "mrr": 89.9
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 96.8,
+     "hits@10": 99.3,
+     "mrr": 97.9
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 82.3,
+     "hits@10": 91.3,
+     "mrr": 85.5
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 87.2,
+     "hits@10": 94.3,
+     "mrr": 89.3
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 91.1,
+     "hits@10": 97.2,
+     "mrr": 93.3
+    }
+   }
+  },
+  {
+   "method": "EIEA-L w/ CSP",
+   "group": "w/o Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 76.1,
+     "hits@10": 86.8,
+     "mrr": 79.8
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 87.1,
+     "hits@10": 95.1,
+     "mrr": 90.0
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 96.9,
+     "hits@10": 99.4,
+     "mrr": 97.9
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 82.6,
+     "hits@10": 91.3,
+     "mrr": 85.6
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 87.2,
+     "hits@10": 94.3,
+     "mrr": 89.7
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 91.5,
+     "hits@10": 97.2,
+     "mrr": 93.6
+    }
+   }
+  },
+  {
+   "method": "EIEA-Q",
+   "group": "w/ Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 99.5,
+     "hits@10": 99.9,
+     "mrr": 99.6
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 99.7,
+     "hits@10": 100.0,
+     "mrr": 99.8
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 100.0,
+     "hits@10": 100.0,
+     "mrr": 100.0
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 99.5,
+     "hits@10": 99.8,
+     "mrr": 99.6
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 99.6,
+     "hits@10": 99.8,
+     "mrr": 99.7
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 99.4,
+     "hits@10": 99.9,
+     "mrr": 99.6
+    }
+   }
+  },
+  {
+   "method": "EIEA-Q w/ CSP",
+   "group": "w/ Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 99.5,
+     "hits@10": 99.9,
+     "mrr": 99.7
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 99.8,
+     "hits@10": 100.0,
+     "mrr": 99.9
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 100.0,
+     "hits@10": 100.0,
+     "mrr": 100.0
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 99.5,
+     "hits@10": 99.8,
+     "mrr": 99.6
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 99.6,
+     "hits@10": 99.8,
+     "mrr": 99.7
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 99.8,
+     "hits@10": 100.0,
+     "mrr": 99.9
+    }
+   }
+  },
+  {
+   "method": "EIEA-L",
+   "group": "w/ Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 99.5,
+     "hits@10": 99.8,
+     "mrr": 99.6
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 99.8,
+     "hits@10": 100.0,
+     "mrr": 99.8
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 100.0,
+     "hits@10": 100.0,
+     "mrr": 100.0
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 99.5,
+     "hits@10": 99.8,
+     "mrr": 99.6
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 99.6,
+     "hits@10": 99.8,
+     "mrr": 99.7
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 99.9,
+     "hits@10": 100.0,
+     "mrr": 99.9
+    }
+   }
+  },
+  {
+   "method": "EIEA-L w/ CSP",
+   "group": "w/ Name",
+   "values": {
+    "FB15K-DB15K_0.2": {
+     "hits@1": 99.5,
+     "hits@10": 99.9,
+     "mrr": 99.6
+    },
+    "FB15K-DB15K_0.5": {
+     "hits@1": 99.8,
+     "hits@10": 100.0,
+     "mrr": 99.9
+    },
+    "FB15K-DB15K_0.8": {
+     "hits@1": 100.0,
+     "hits@10": 100.0,
+     "mrr": 100.0
+    },
+    "FB15K-YAGO15K_0.2": {
+     "hits@1": 99.5,
+     "hits@10": 99.8,
+     "mrr": 99.6
+    },
+    "FB15K-YAGO15K_0.5": {
+     "hits@1": 99.7,
+     "hits@10": 99.9,
+     "mrr": 99.7
+    },
+    "FB15K-YAGO15K_0.8": {
+     "hits@1": 99.9,
+     "hits@10": 100.0,
+     "mrr": 99.9
+    }
+   }
+  }
+ ]
+}

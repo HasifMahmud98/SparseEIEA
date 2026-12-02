@@ -1,0 +1,453 @@
+1123_2222
+set seed
+L=0
+ST+A+V+N+csp2
+L:0, semi_pred=True, side_mode=True, self.Imp =ST
+batchsize is 512
+1. load dataset....
+train set: 10277
+dev set: 2569
+     ent_adj size: torch.Size([2, 691901])  device: cuda:0
+     rel_adj size: torch.Size([2, 389942])
+     node_size: 27793
+     rel_size: 3250
+     adj_list size: 2
+     r_index size: torch.Size([2, 1382482])
+     r_val size: torch.Size([1382482])
+     triple_size: 666281
+1. load dataset over....
+
+1.2. loading side modality...
+Attr1.npy
+(2569, 2569)
+
+1.2. loading side modality...
+name.npy
+(2569, 2569)
+load ecs_result time: 0.043315887451171875
+2. start training....
+
+now is epoch 0
+each train_epoch time is 14.461631059646606
+now is epoch 1
+each train_epoch time is 13.837769508361816
+now is epoch 2
+each train_epoch time is 13.847438097000122
+now is epoch 3
+each train_epoch time is 13.860015153884888
+now is epoch 4
+each train_epoch time is 13.835872411727905
+2569
+2
+		total is  2569
+		hits@1 is 0.9968859478396264
+		hits@5 is 0.9996107434799533
+		hits@10 is 1.0
+		MR is 1.0070066452026367
+		MRR is 0.9980969429016113
+sinkhorn_test time is 1.9742331504821777
+max_hit0=0.9968859478396264
+test epoch time is 2.3501932621002197
+now is epoch 5
+each train_epoch time is 14.16645336151123
+now is epoch 6
+each train_epoch time is 13.847550868988037
+now is epoch 7
+each train_epoch time is 13.854498147964478
+now is epoch 8
+each train_epoch time is 13.84386396408081
+now is epoch 9
+each train_epoch time is 13.856816291809082
+2569
+2
+		total is  2569
+		hits@1 is 0.997275204359673
+		hits@5 is 0.9996107434799533
+		hits@10 is 1.0
+		MR is 1.0042818784713745
+		MRR is 0.9985078573226929
+sinkhorn_test time is 1.9092342853546143
+max_hit0=0.997275204359673
+test epoch time is 2.24936580657959
+rest set shape is : 2569 2569
+self.remove_rest_set shape: set1:0 set2:0
+pred_pair generation time is 0.059072415033976235
+
+*********************************************
+torch.Size([10280, 3])
+increase pseudo pair: 3
+*********************************************
+
+number of new_pair is 3, real remove number is 3
+now is epoch 10
+each train_epoch time is 14.179397821426392
+now is epoch 11
+each train_epoch time is 13.83375072479248
+now is epoch 12
+each train_epoch time is 13.849668502807617
+now is epoch 13
+each train_epoch time is 13.849393844604492
+now is epoch 14
+each train_epoch time is 13.849730014801025
+2569
+2
+		total is  2569
+		hits@1 is 0.9968859478396264
+		hits@5 is 1.0
+		hits@10 is 1.0
+		MR is 1.0038925409317017
+		MRR is 0.998345673084259
+sinkhorn_test time is 1.9058887958526611
+max_hit0=0.997275204359673
+test epoch time is 2.24133563041687
+rest set shape is : 2566 2566
+self.remove_rest_set shape: set1:3 set2:3
+pred_pair generation time is 0.0012296328177818885
+
+*********************************************
+torch.Size([10410, 3])
+increase pseudo pair: 130
+*********************************************
+
+number of new_pair is 130, real remove number is 130
+now is epoch 15
+each train_epoch time is 14.194968938827515
+now is epoch 16
+each train_epoch time is 13.863357782363892
+now is epoch 17
+each train_epoch time is 13.854081392288208
+now is epoch 18
+each train_epoch time is 13.849958658218384
+now is epoch 19
+each train_epoch time is 13.851271867752075
+2569
+2
+		total is  2569
+		hits@1 is 0.997275204359673
+		hits@5 is 1.0
+		hits@10 is 1.0
+		MR is 1.0035033226013184
+		MRR is 0.9985078573226929
+sinkhorn_test time is 1.8940894603729248
+max_hit0=0.997275204359673
+test epoch time is 2.2311627864837646
+rest set shape is : 2436 2436
+self.remove_rest_set shape: set1:133 set2:133
+pred_pair generation time is 0.0005094284069038437
+
+*********************************************
+torch.Size([10744, 3])
+increase pseudo pair: 334
+*********************************************
+
+number of new_pair is 334, real remove number is 334
+now is epoch 20
+each train_epoch time is 14.153199672698975
+now is epoch 21
+each train_epoch time is 13.87115478515625
+now is epoch 22
+each train_epoch time is 13.876930713653564
+now is epoch 23
+each train_epoch time is 13.868937015533447
+now is epoch 24
+each train_epoch time is 13.88437294960022
+2569
+2
+		total is  2569
+		hits@1 is 0.997275204359673
+		hits@5 is 1.0
+		hits@10 is 1.0
+		MR is 1.0035033226013184
+		MRR is 0.9985078573226929
+sinkhorn_test time is 1.9214510917663574
+max_hit0=0.997275204359673
+test epoch time is 2.261263608932495
+rest set shape is : 2102 2102
+self.remove_rest_set shape: set1:467 set2:467
+pred_pair generation time is 0.0003572334048231733
+
+*********************************************
+torch.Size([11155, 3])
+increase pseudo pair: 411
+*********************************************
+
+number of new_pair is 411, real remove number is 411
+now is epoch 25
+each train_epoch time is 14.895021438598633
+now is epoch 26
+each train_epoch time is 14.538851022720337
+now is epoch 27
+each train_epoch time is 14.534776449203491
+now is epoch 28
+each train_epoch time is 14.54388952255249
+now is epoch 29
+each train_epoch time is 14.536777019500732
+2569
+2
+		total is  2569
+		hits@1 is 0.997275204359673
+		hits@5 is 1.0
+		hits@10 is 1.0
+		MR is 1.0035033226013184
+		MRR is 0.9985402822494507
+sinkhorn_test time is 1.9144556522369385
+max_hit0=0.997275204359673
+test epoch time is 2.252506971359253
+rest set shape is : 1691 1691
+self.remove_rest_set shape: set1:878 set2:878
+pred_pair generation time is 0.0005643613085486115
+
+*********************************************
+torch.Size([11466, 3])
+increase pseudo pair: 311
+*********************************************
+
+number of new_pair is 311, real remove number is 311
+now is epoch 30
+each train_epoch time is 15.611176252365112
+now is epoch 31
+each train_epoch time is 15.162832975387573
+now is epoch 32
+each train_epoch time is 15.176016330718994
+now is epoch 33
+each train_epoch time is 15.190742015838623
+now is epoch 34
+each train_epoch time is 15.177130460739136
+2569
+2
+		total is  2569
+		hits@1 is 0.997275204359673
+		hits@5 is 1.0
+		hits@10 is 1.0
+		MR is 1.0038925409317017
+		MRR is 0.9984753727912903
+sinkhorn_test time is 1.9262030124664307
+max_hit0=0.997275204359673
+test epoch time is 2.2684948444366455
+rest set shape is : 1380 1380
+self.remove_rest_set shape: set1:1189 set2:1189
+pred_pair generation time is 0.00045371787589893007
+
+*********************************************
+torch.Size([11694, 3])
+increase pseudo pair: 228
+*********************************************
+
+number of new_pair is 228, real remove number is 228
+now is epoch 35
+each train_epoch time is 15.494280576705933
+now is epoch 36
+each train_epoch time is 15.220216751098633
+now is epoch 37
+each train_epoch time is 15.224905729293823
+now is epoch 38
+each train_epoch time is 15.53333830833435
+now is epoch 39
+each train_epoch time is 15.49787449836731
+2569
+2
+		total is  2569
+		hits@1 is 0.997275204359673
+		hits@5 is 1.0
+		hits@10 is 1.0
+		MR is 1.0042818784713745
+		MRR is 0.9984560012817383
+sinkhorn_test time is 4.493219614028931
+max_hit0=0.997275204359673
+test epoch time is 4.917848110198975
+rest set shape is : 1152 1152
+self.remove_rest_set shape: set1:1417 set2:1417
+pred_pair generation time is 0.0010770218712942941
+
+*********************************************
+torch.Size([11904, 3])
+increase pseudo pair: 210
+*********************************************
+
+number of new_pair is 210, real remove number is 210
+now is epoch 40
+each train_epoch time is 16.405893087387085
+now is epoch 41
+each train_epoch time is 16.622380018234253
+now is epoch 42
+each train_epoch time is 16.948304414749146
+now is epoch 43
+each train_epoch time is 16.28287172317505
+now is epoch 44
+each train_epoch time is 16.432783603668213
+2569
+2
+		total is  2569
+		hits@1 is 0.997275204359673
+		hits@5 is 1.0
+		hits@10 is 1.0
+		MR is 1.0042818784713745
+		MRR is 0.9984560012817383
+sinkhorn_test time is 4.498997926712036
+max_hit0=0.997275204359673
+test epoch time is 4.910767078399658
+rest set shape is : 942 942
+self.remove_rest_set shape: set1:1627 set2:1627
+pred_pair generation time is 0.001020200692923965
+
+*********************************************
+torch.Size([12061, 3])
+increase pseudo pair: 157
+*********************************************
+
+number of new_pair is 157, real remove number is 157
+now is epoch 45
+each train_epoch time is 16.79680824279785
+now is epoch 46
+each train_epoch time is 16.350830793380737
+now is epoch 47
+each train_epoch time is 16.151120901107788
+now is epoch 48
+each train_epoch time is 16.128761053085327
+now is epoch 49
+each train_epoch time is 16.274779319763184
+2569
+2
+		total is  2569
+		hits@1 is 0.9968859478396264
+		hits@5 is 0.9996107434799533
+		hits@10 is 1.0
+		MR is 1.0054495334625244
+		MRR is 0.9982390403747559
+sinkhorn_test time is 4.500590085983276
+max_hit0=0.997275204359673
+test epoch time is 5.008683204650879
+rest set shape is : 785 785
+self.remove_rest_set shape: set1:1784 set2:1784
+pred_pair generation time is 0.0009972531666127286
+
+*********************************************
+torch.Size([12190, 3])
+increase pseudo pair: 129
+*********************************************
+
+number of new_pair is 129, real remove number is 129
+now is epoch 50
+each train_epoch time is 16.730912685394287
+now is epoch 51
+each train_epoch time is 16.08860945701599
+now is epoch 52
+each train_epoch time is 16.079384565353394
+now is epoch 53
+each train_epoch time is 16.10237407684326
+now is epoch 54
+each train_epoch time is 16.088401079177856
+2569
+2
+		total is  2569
+		hits@1 is 0.9964966913195796
+		hits@5 is 0.9996107434799533
+		hits@10 is 1.0
+		MR is 1.0058388710021973
+		MRR is 0.9980444312095642
+sinkhorn_test time is 4.33721399307251
+max_hit0=0.997275204359673
+test epoch time is 4.745016574859619
+rest set shape is : 656 656
+self.remove_rest_set shape: set1:1913 set2:1913
+pred_pair generation time is 0.0010031309994784268
+
+*********************************************
+torch.Size([12300, 3])
+increase pseudo pair: 110
+*********************************************
+
+number of new_pair is 110, real remove number is 110
+now is epoch 55
+each train_epoch time is 17.144830465316772
+now is epoch 56
+each train_epoch time is 16.74494767189026
+now is epoch 57
+each train_epoch time is 16.767590045928955
+now is epoch 58
+each train_epoch time is 16.717270135879517
+now is epoch 59
+each train_epoch time is 16.73108220100403
+2569
+2
+		total is  2569
+		hits@1 is 0.9957181782794862
+		hits@5 is 0.9996107434799533
+		hits@10 is 1.0
+		MR is 1.00739586353302
+		MRR is 0.9976158142089844
+sinkhorn_test time is 4.317698240280151
+max_hit0=0.997275204359673
+test epoch time is 4.748353004455566
+rest set shape is : 546 546
+self.remove_rest_set shape: set1:2023 set2:2023
+pred_pair generation time is 0.0010967156658433887
+
+*********************************************
+torch.Size([12373, 3])
+increase pseudo pair: 73
+*********************************************
+
+number of new_pair is 73, real remove number is 73
+now is epoch 60
+each train_epoch time is 17.03478765487671
+now is epoch 61
+each train_epoch time is 16.7615487575531
+now is epoch 62
+each train_epoch time is 16.751328706741333
+now is epoch 63
+each train_epoch time is 16.880855321884155
+now is epoch 64
+each train_epoch time is 16.554739713668823
+2569
+2
+		total is  2569
+		hits@1 is 0.9957181782794862
+		hits@5 is 0.9996107434799533
+		hits@10 is 1.0
+		MR is 1.0077850818634033
+		MRR is 0.9976103901863098
+sinkhorn_test time is 2.0413315296173096
+max_hit0=0.997275204359673
+test epoch time is 2.3817389011383057
+rest set shape is : 473 473
+self.remove_rest_set shape: set1:2096 set2:2096
+pred_pair generation time is 0.0003087885239545037
+
+*********************************************
+torch.Size([12458, 3])
+increase pseudo pair: 85
+*********************************************
+
+number of new_pair is 85, real remove number is 85
+now is epoch 65
+each train_epoch time is 16.859099626541138
+now is epoch 66
+each train_epoch time is 16.472084283828735
+now is epoch 67
+each train_epoch time is 16.509840726852417
+now is epoch 68
+each train_epoch time is 16.512504816055298
+now is epoch 69
+each train_epoch time is 16.515128135681152
+2569
+2
+		total is  2569
+		hits@1 is 0.9953289217594394
+		hits@5 is 0.9996107434799533
+		hits@10 is 1.0
+		MR is 1.0085636377334595
+		MRR is 0.9973508715629578
+sinkhorn_test time is 2.2503421306610107
+max_hit0=0.997275204359673
+test epoch time is 2.5960021018981934
+rest set shape is : 388 388
+self.remove_rest_set shape: set1:2181 set2:2181
+pred_pair generation time is 0.0003083859171186175
+
+*********************************************
+torch.Size([12514, 3])
+increase pseudo pair: 56
+*********************************************
+
+number of new_pair is 56, real remove number is 56

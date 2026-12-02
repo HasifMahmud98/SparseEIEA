@@ -1,0 +1,18 @@
+
+--- stderr ---
+Traceback (most recent call last):
+  File "C:\Users\thale\SparseEIEA\src\compare_assign.py", line 572, in <module>
+    main()
+  File "C:\Users\thale\SparseEIEA\src\compare_assign.py", line 564, in main
+    worker(json.load(f))
+  File "C:\Users\thale\SparseEIEA\src\compare_assign.py", line 336, in worker
+    res, ranks = run_config(cfg, be)
+  File "C:\Users\thale\SparseEIEA\src\compare_assign.py", line 290, in run_config
+    src = make_source(cfg, be)
+  File "C:\Users\thale\SparseEIEA\src\compare_assign.py", line 105, in make_source
+    return MatrixSource(cfg["matrix"], cfg["block_mb"])
+  File "C:\Users\thale\SparseEIEA\src\compare_assign.py", line 68, in __init__
+    self.reader = NpyRowReader(path)
+  File "C:\Users\thale\SparseEIEA\src\sparse_eiea_v2.py", line 128, in __init__
+    raise ValueError(f"{path}: expected a C-ordered 2-D array, got shape={shape}, fortran={fortran}")
+ValueError: ..\..\EIEA\dump\FB_YAGO_0.5_withname\final.npy: expected a C-ordered 2-D array, got shape=(5600, 5600), fortran=True

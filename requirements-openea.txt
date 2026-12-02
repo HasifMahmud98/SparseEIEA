@@ -1,0 +1,4 @@
+# OpenEA 100K experiment (LaBSE name embeddings). These versions work with torch 2.4.1;
+# newer transformers releases require torch 2.6 or later.
+transformers==4.46.3
+sentence-transformers==3.4.1

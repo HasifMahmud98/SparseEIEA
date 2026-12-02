@@ -1,0 +1,9 @@
+{
+ "dataset_dir": "C:\\Users\\thale\\SparseEIEA\\data\\OpenEA_dataset_v1.1\\EN_DE_100K_V1",
+ "pairs_file": "C:\\Users\\thale\\SparseEIEA\\data\\OpenEA_dataset_v1.1\\EN_DE_100K_V1\\721_5fold\\1\\test_links",
+ "n_pairs": 70000,
+ "dim": 768,
+ "model": "..\\models\\LaBSE",
+ "identical_name_share": 0.6160142857142857,
+ "encode_s": 48.0
+}
